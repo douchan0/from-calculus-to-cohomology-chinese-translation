@@ -65,6 +65,18 @@ article blockquote {
 }
 blockquote > :first-child { margin-top: 0; }
 blockquote > :last-child { margin-bottom: 0; }
+.reading-disclosure { margin: .85rem 0; }
+.reading-disclosure > summary {
+  width: fit-content;
+  padding: .45rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  color: var(--accent);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: .9rem;
+}
+.reading-disclosure > summary:hover, .reading-disclosure[open] > summary { background: var(--notes); }
+.reading-disclosure > blockquote { margin: .45rem 0 0; }
 article img { display: block; max-width: 100%; height: auto; margin: 1rem auto; background: white; }
 article img + em { display: block; text-align: center; font-size: .96rem; }
 .katex-display, .table-scroll, pre { overflow-x: auto; overflow-y: hidden; }

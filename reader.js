@@ -52,6 +52,90 @@ markdown.block.ruler.after("fence", "math_block", displayMath, {
 markdown.renderer.rules.math_inline = (tokens, index) => renderMath(tokens[index].content, false);
 markdown.renderer.rules.math_block = (tokens, index) => renderMath(tokens[index].content, true) + "\n";
 
+function separateOriginalHints(source) {
+  const hints = new Map();
+  const chunks = source.split(/(?=^\*\*习题 \d+\.\d+\*\*)/m);
+  const statements = chunks.map((chunk) => {
+    const exercise = /^\*\*习题 (\d+\.\d+)\*\*/.exec(chunk)?.[1];
+    const quote = chunk.indexOf("\n>");
+    if (!exercise || quote === -1) return chunk;
+
+    const statement = chunk.slice(0, quote);
+    const marker = /（提示[：:]/g;
+    const originals = [];
+    let visible = "";
+    let copied = 0;
+    for (let match; (match = marker.exec(statement));) {
+      const start = marker.lastIndex;
+      let end = start;
+      let depth = 1;
+      while (end < statement.length && depth > 0) {
+        if (statement[end] === "（") depth += 1;
+        if (statement[end] === "）") depth -= 1;
+        end += 1;
+      }
+      if (depth !== 0) break;
+      originals.push(statement.slice(start, end - 1).trim());
+      visible += statement.slice(copied, match.index);
+      copied = end;
+      marker.lastIndex = end;
+    }
+    if (originals.length) hints.set(exercise, originals);
+    return visible + statement.slice(copied) + chunk.slice(quote);
+  });
+  return { source: statements.join(""), hints };
+}
+
+function quoteLabel(element) {
+  if (element.tagName !== "P" || element.firstElementChild?.tagName !== "STRONG") return "";
+  return /^【([^】]+)】/.exec(element.textContent.trimStart())?.[1] ?? "";
+}
+
+function addDisclosures(container, originalHints) {
+  let exercise;
+  for (const element of [...container.children]) {
+    if (element.tagName === "P") {
+      const number = /^习题 (\d+\.\d+)$/.exec(element.firstElementChild?.textContent ?? "")?.[1];
+      if (number) exercise = number;
+    }
+    if (element.tagName !== "BLOCKQUOTE") continue;
+    const items = [...element.children];
+    if (!items.some((item) => ["提示", "译注"].includes(quoteLabel(item)))) continue;
+
+    const replacement = document.createDocumentFragment();
+    let destination;
+    let folded = false;
+    for (const item of items) {
+      const label = quoteLabel(item);
+      if (label === "提示" || label === "译注") {
+        const details = document.createElement("details");
+        details.className = "reading-disclosure";
+        const summary = document.createElement("summary");
+        summary.textContent = label === "提示" && exercise ? `查看提示 · ${exercise}` : `查看${label}`;
+        destination = document.createElement("blockquote");
+        const originals = label === "提示" && originalHints.get(exercise);
+        if (originals) {
+          const original = document.createElement("div");
+          original.innerHTML = markdown.render(`**原书提示**\n\n${originals.join("\n\n")}`);
+          destination.append(original);
+        }
+        details.append(summary, destination);
+        replacement.append(details);
+        folded = true;
+      } else if (label && folded) {
+        destination = undefined;
+        folded = false;
+      }
+      if (!destination) {
+        destination = document.createElement("blockquote");
+        replacement.append(destination);
+      }
+      destination.append(item);
+    }
+    element.replaceWith(replacement);
+  }
+}
+
 async function readMarkdown(file) {
   const response = await fetch(encodeURIComponent(file));
   if (!response.ok) throw new Error(`无法读取 ${file}`);
@@ -139,7 +223,19 @@ async function showChapter() {
     article.textContent = "未找到这篇章节。请从全书目录选择。";
     return;
   }
-  article.innerHTML = requested === guide ? guideHtml : markdown.render(await readMarkdown(requested));
+  let originalHints = new Map();
+  if (requested === guide) {
+    article.innerHTML = guideHtml;
+  } else {
+    let source = await readMarkdown(requested);
+    if (/^(25|26)_/.test(requested)) {
+      const separated = separateOriginalHints(source);
+      source = separated.source;
+      originalHints = separated.hints;
+    }
+    article.innerHTML = markdown.render(source);
+  }
+  addDisclosures(article, originalHints);
   document.title = `${article.querySelector("h1").textContent} · 从微积分到上同调`;
   setUpContent(chapters, current);
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
