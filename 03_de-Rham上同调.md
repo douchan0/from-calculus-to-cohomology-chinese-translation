@@ -793,9 +793,9 @@ $$
 > **【推导】(iii) 的第一段就是链式法则，逐项对一遍。** 关键在于最后一步：$\sum_k(\partial_kf\circ\phi)(\partial\phi_k/\partial x_l)$ 正是链式法则给出的 $\partial(f\circ\phi)/\partial x_l$。把它写开：
 > $$
 > \begin{aligned}
-\frac{\partial}{\partial x_l}\bigl[f(\phi_1(x),\ldots,\phi_m(x))\bigr]
-&=\sum_{k=1}^{m}\frac{\partial f}{\partial y_k}\Big|_{\phi(x)}\cdot\frac{\partial\phi_k}{\partial x_l}(x).
-\end{aligned}
+> \frac{\partial}{\partial x_l}\bigl[f(\phi_1(x),\ldots,\phi_m(x))\bigr]
+> &=\sum_{k=1}^{m}\frac{\partial f}{\partial y_k}\Big|_{\phi(x)}\cdot\frac{\partial\phi_k}{\partial x_l}(x).
+> \end{aligned}
 > $$
 > **所以 (iii) 对 $0$ 形式成立，就是多元链式法则。** 一般情形靠引理 3.6 把 $\mathrm{d}$ 推进外积，而「$\mathrm{d}\phi^*(\epsilon_I)=0$」保证没有多余项。**这里要特别注意：$\mathrm{d}\phi^*(\epsilon_{i_k})=0$ 用的是例 3.11（$\phi^*\epsilon_{i_k}=\mathrm{d}\phi_{i_k}$）与 $\mathrm{d}^2=0$（引理 3.5）。所以 (iii) 的证明真正用到的三件东西是：链式法则、莱布尼茨法则、$\mathrm{d}^2=0$。**
 
@@ -900,7 +900,7 @@ $$
 > **【推导】一行算完，但要看清「谁对谁求导」。** $\phi$ 的第 $i$ 个坐标函数是 $\phi_i(x,t)=\psi(t)x_i$，故
 > $$
 > \mathrm{d}\phi_i=\frac{\partial\phi_i}{\partial t}\mathrm{d}t+\sum_{j=1}^{n}\frac{\partial\phi_i}{\partial x_j}\mathrm{d}x_j
-=\psi'(t)x_i\,\mathrm{d}t+\psi(t)\,\mathrm{d}x_i ,
+> =\psi'(t)x_i\,\mathrm{d}t+\psi(t)\,\mathrm{d}x_i ,
 > $$
 > 而由例 3.11，$\phi^*(\mathrm{d}x_i)=\mathrm{d}\phi_i$。$\square$
 >
