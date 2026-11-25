@@ -551,7 +551,7 @@ rW=\{x\in\mathbb{R}^n\mid\|x\|>r\}
 $$
 必含于 $\mathbb{R}^n\setminus\Sigma$ 的两个分支之一，而另一个分支必须有界。这就完成了（i）的证明。
 
-> **【译注】** 原书将开球也写作 $D^n$；本章统一用 $D^{\circ n}$ 表示开球。
+> **【译注】** 本章用 $D^{\circ n}$ 表示开球，用 $D^n$ 表示闭球。
 
 设 $p\in\Sigma$，并考虑 $p$ 在 $\mathbb{R}^n$ 中的一个开邻域 $V$。集合 $A=\Sigma\setminus(\Sigma\cap V)$ 是闭集，且同胚于 $S^{n-1}$ 的一个相应的真闭子集 $B$。显然 $\mathbb{R}^n\setminus B$ 连通，故由推论 7.9，$\mathbb{R}^n\setminus A$ 也连通。对 $p_1\in U_1$、$p_2\in U_2$，可以找到连续曲线 $\gamma:[a,b]\to\mathbb{R}^n\setminus A$ 使 $\gamma(a)=p_1$、$\gamma(b)=p_2$。由（i），这条曲线必与 $\Sigma$ 相交，即 $\gamma^{-1}(\Sigma)$ 非空。闭集 $\gamma^{-1}(\Sigma)\subseteq[a,b]$ 有最小元素 $c_1$ 与最大元素 $c_2$，且二者都属于 $(a,b)$。因此 $\gamma(c_1)\in\Sigma\cap V$ 与 $\gamma(c_2)\in\Sigma\cap V$ 分别是 $\gamma([a,c_1))\subseteq U_1$ 与 $\gamma((c_2,b])\subseteq U_2$ 的接触点。于是可以找到 $t_1\in[a,c_1)$ 与 $t_2\in(c_2,b]$，使 $\gamma(t_1)\in U_1\cap V$、$\gamma(t_2)\in U_2\cap V$。于是 $p$ 的每个邻域均与两分支相交，所以 $p$ 属于两者的边界。两分支各自开且互不相交，因此两者的边界均包含于 $\Sigma$。$\square$
 

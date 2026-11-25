@@ -77,6 +77,7 @@ blockquote > :last-child { margin-bottom: 0; }
 }
 .reading-disclosure > summary:hover, .reading-disclosure[open] > summary { background: var(--notes); }
 .reading-disclosure > blockquote { margin: .45rem 0 0; }
+.reading-disclosure > .reading-disclosure { margin: .45rem 0 0 .75rem; }
 article img { display: block; max-width: 100%; height: auto; margin: 1rem auto; background: white; }
 article img + em { display: block; text-align: center; font-size: .96rem; }
 .katex-display, .table-scroll, pre { overflow-x: auto; overflow-y: hidden; }

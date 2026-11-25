@@ -91,6 +91,15 @@ function quoteLabel(element) {
   return /^【([^】]+)】/.exec(element.textContent.trimStart())?.[1] ?? "";
 }
 
+function createDisclosure(title, body) {
+  const details = document.createElement("details");
+  details.className = "reading-disclosure";
+  const summary = document.createElement("summary");
+  summary.textContent = title;
+  details.append(summary, body);
+  return details;
+}
+
 function addDisclosures(container, originalHints) {
   let exercise;
   for (const element of [...container.children]) {
@@ -105,26 +114,29 @@ function addDisclosures(container, originalHints) {
     const replacement = document.createDocumentFragment();
     let destination;
     let folded = false;
+    let activeHint;
     for (const item of items) {
       const label = quoteLabel(item);
       if (label === "提示" || label === "译注") {
-        const details = document.createElement("details");
-        details.className = "reading-disclosure";
-        const summary = document.createElement("summary");
-        summary.textContent = label === "提示" && exercise ? `查看提示 · ${exercise}` : `查看${label}`;
+        const title = label === "提示" && exercise ? `查看提示 · ${exercise}` : `查看${label}`;
         destination = document.createElement("blockquote");
+        const details = createDisclosure(title, destination);
         const originals = label === "提示" && originalHints.get(exercise);
         if (originals) {
-          const original = document.createElement("div");
-          original.innerHTML = markdown.render(`**原书提示**\n\n${originals.join("\n\n")}`);
-          destination.append(original);
+          const original = document.createElement("blockquote");
+          original.innerHTML = markdown.render(originals.join("\n\n"));
+          details.append(createDisclosure("查看原书提示", original));
         }
-        details.append(summary, destination);
         replacement.append(details);
         folded = true;
+        activeHint = label === "提示" ? details : undefined;
+      } else if (label === "再提示" && activeHint) {
+        destination = document.createElement("blockquote");
+        activeHint.append(createDisclosure("再看一步", destination));
       } else if (label && folded) {
         destination = undefined;
         folded = false;
+        activeHint = undefined;
       }
       if (!destination) {
         destination = document.createElement("blockquote");
