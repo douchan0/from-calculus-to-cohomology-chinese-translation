@@ -792,7 +792,7 @@ $$
 \operatorname{Pf}(A)^2=\det(A),\qquad \operatorname{Pf}(QAQ^t)=\det(Q)\operatorname{Pf}(A)\quad(Q\ \text{orthogonal}).
 $$
 
-> **【推导】把普法夫量定义成"2 形式的外幂系数"——这样所有符号自动正确。** 设 $A=(a_{ij})$ 是 $2n\times2n$ 反对称矩阵，对应 2 形式
+> **【推导】从外幂读出普法夫量的符号。** 固定有序基，并始终按同样的坐标顺序读取最高次形式的系数。设 $A=(a_{ij})$ 是 $2n\times2n$ 反对称矩阵，对应 $2$ 形式
 > $$
 > \omega_A=\sum_{i<j}a_{ij}\,\mathrm{d}x_i\wedge\mathrm{d}x_j .
 > $$

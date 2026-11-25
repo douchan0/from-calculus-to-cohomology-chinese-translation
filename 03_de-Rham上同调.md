@@ -702,7 +702,11 @@ $$
 > $$
 > 即「**把 $\omega$ 的系数复合上 $\phi$，再把雅可比矩阵从右侧乘到系数行上。若系数排成列，则用雅可比矩阵的转置**」。这就是微积分里「微分形式换元」的公式。
 
-> **【直观】** 拉回沿任意光滑映射定义。坐标换元是其中一个常见情形。若 $\phi$ 是微分同胚，$\phi^*$ 把 $U_2$ 上的测量仪搬到 $U_1$ 上；若 $\phi$ 是一条曲线 $\gamma:(a,b)\to U$，$\gamma^*\omega$ 就是「沿曲线走时，$\omega$ 的读数」——一个 $1$ 形式在区间上，可写成 $g(t)\mathrm{d}t$，而 $g(t)$ 就是「瞬时功率」（例 3.13(i) 会算）。若 $\phi$ 是球坐标/极坐标变换，$\phi^*$ 就是把「$\mathrm{d}x\wedge\mathrm{d}y$」换成「$r\,\mathrm{d}r\wedge\mathrm{d}\theta$」的那台机器（第 10 章积分时天天用）。
+> **【直观】** 先看一条曲线 $\gamma:(a,b)\to U$ 和一个 $1$ 形式 $\omega$。在时刻 $t$，把曲线的速度 $\gamma'(t)$ 代入 $\omega$，得到拉回的系数：
+> $$
+> \gamma^*\omega=\omega_{\gamma(t)}\bigl(\gamma'(t)\bigr)\,\mathrm{d}t .
+> $$
+> 在例 3.13(i) 中，可以先求速度，再做这次代入。坐标换元也是拉回，例如极坐标变换把 $\mathrm{d}x\wedge\mathrm{d}y$ 拉回为 $r\,\mathrm{d}r\wedge\mathrm{d}\theta$。
 
 > **【例子】把 $n=m=1$、$\phi(t)=t^2$ 的情形算穿。** $\omega=x\,\mathrm{d}x$ 在 $\mathbb{R}$ 上。则 $\phi^*\omega=t^2\,\mathrm{d}(t^2)=t^2\cdot2t\,\mathrm{d}t=2t^3\mathrm{d}t$。而按定义：$(\phi^*\omega)_t(\xi)=\omega_{t^2}(D_t\phi\cdot\xi)=t^2\cdot(2t\xi)=2t^3\xi$。**注意这里 $\phi$ 不是单射（$t$ 与 $-t$ 同像），但拉回照样有定义**——这印证了上面「拉回不需要单射」的说法。
 
