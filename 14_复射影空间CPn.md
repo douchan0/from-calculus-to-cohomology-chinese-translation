@@ -601,6 +601,7 @@ $$
 > \det(rF)=|z|^2|\det F_1|^2=|z\det F_1|^2=|\det F|^2
 > $$
 > ✓。**注意这里用到「$\mathbb{C}$ 代数闭保证特征向量存在」**，这是归纳能起步的唯一非代数理由。
+
 **推论 14.6**　若 $V$ 是 $m$ 维 $\mathbb{C}$-向量空间，则 $rV$ 有一个自然定向，使得任何 $\mathbb{C}$-基 $b_1,\ldots,b_m$ 都给出 $rV$ 的正定向基 $\{b_1,\mathrm{i}b_1,b_2,\mathrm{i}b_2,\ldots,b_m,\mathrm{i}b_m\}$。
 
 *证明.* 设 $b_1',\ldots,b_m'$ 是 $V$ 的另一组基。对由 $F(b_j)=b_j'$（$1\le j\le m$）确定的 $\mathbb{C}$-线性映射 $F$ 应用引理 14.5。因 $\det(rF)>0$，结论成立。$\square$
@@ -735,6 +736,7 @@ $$
 > \omega(X,Y)=g(JX,Y),\qquad g(JX,JY)=g(X,Y),\qquad \mathrm{d}\omega=0,
 > $$
 > 其中 $J$ 是引理 14.4 的复结构。满足这三条的三元组 $(g,\omega,J)$ 就叫 **Kähler 结构**，$\mathbb{CP}^n$ 带 Fubini–Study 度量是标准的紧 Kähler 流形。这里的 $J$ 来自复图册，故已可积。
+
 **推论 14.9**　设 $\omega$ 是定理 14.8 构造的 $\mathbb{CP}^n$ 上的闭 2 形式。则当 $1\le j\le n$ 时，$\omega$ 的 $j$ 次外幂 $\omega^j$ 代表 $H^{2j}(\mathbb{CP}^n)$ 的一个基元素。
 
 *证明.* 由 $\mathrm{vol}_{\mathbb{CP}^n}$ 确定的 $H^{2n}(\mathbb{CP}^n)\cong\mathbb{R}$ 中的类非平凡。由于 $[\omega]\in H^2(\mathbb{CP}^n)$，我们有

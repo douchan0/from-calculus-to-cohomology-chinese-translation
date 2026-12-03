@@ -149,7 +149,7 @@ function addDisclosures(container, originalHints) {
 }
 
 async function readMarkdown(file) {
-  const response = await fetch(encodeURIComponent(file));
+  const response = await fetch(file.split("/").map(encodeURIComponent).join("/"));
   if (!response.ok) throw new Error(`无法读取 ${file}`);
   return response.text();
 }
